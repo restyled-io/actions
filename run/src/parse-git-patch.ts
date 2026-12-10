@@ -90,6 +90,10 @@ export function parseGitDiff(lines: string[]): PatchFile[] {
     if (!match3) return;
 
     const [, a, b] = match3;
+
+    if (!a) return;
+    if (!b) return;
+
     const metaLine = diff.shift();
 
     if (!metaLine) return;
@@ -126,6 +130,9 @@ export function parseGitDiff(lines: string[]): PatchFile[] {
       if (!match4) return;
 
       const [, a, b] = match4;
+
+      if (!a) return;
+      if (!b) return;
 
       let nA = parseInt(a);
       let nB = parseInt(b);

@@ -26,7 +26,7 @@ export function build<T>(x: T, ...xs: T[]) {
 }
 
 export function nonEmpty<T>(xs: T[]): NonEmpty<T> | null {
-  return xs.length === 0 ? null : build(xs[0], ...xs.slice(1));
+  return xs.length === 0 ? null : build(xs[0] as T, ...xs.slice(1));
 }
 
 export function append<T>(a: NonEmpty<T>, b: NonEmpty<T>): NonEmpty<T> {
@@ -54,7 +54,7 @@ export function tail<T>(ne: NonEmpty<T>): T[] {
 export function last<T>(ne: NonEmpty<T>): T {
   const t = ne._tail;
 
-  return t.length == 0 ? head(ne) : t.slice(-1)[0];
+  return t.length == 0 ? head(ne) : (t.slice(-1)[0] as T);
 }
 
 export function init<T>(ne: NonEmpty<T>): T[] {

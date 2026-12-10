@@ -16,8 +16,8 @@
 import * as core from "@actions/core";
 import * as github from "@actions/github";
 
-import { Suggestion } from "./suggest.js";
-import { PullRequest } from "./pull-request.js";
+import { type Suggestion } from "./suggest.js";
+import { type PullRequest } from "./pull-request.js";
 import { queryReviewThreads } from "./github-graphql.js";
 
 type GitHubClient = ReturnType<typeof github.getOctokit>;
@@ -82,10 +82,7 @@ export async function commentSuggestion(
 ): Promise<void> {
   const path = suggestion.path;
   const line = suggestion.endLine;
-  const start_line =
-    suggestion.startLine == suggestion.endLine
-      ? undefined
-      : suggestion.startLine;
+  const start_line = suggestion.startLine;
 
   const body = [
     suggestion.description,
