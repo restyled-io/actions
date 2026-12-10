@@ -11,15 +11,15 @@ jobs:
         working-directory: run
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: pnpm/setup@v3
         with:
-          cache: yarn
-          cache-dependency-path: 'run/yarn.lock'
+          cache: true
+          cache-dependency-path: 'run/pnpm-lock.yaml'
           node-version-file: 'run/.nvmrc'
-      - run: yarn install
-      - run: yarn test
-      - run: yarn build
-      - run: yarn lint
+      - run: pnpm install
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm lint
       - uses: actions/upload-artifact@v7
         with:
           name: dist
