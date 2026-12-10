@@ -29,8 +29,10 @@ outputs: {}
 runs:
   using: composite
   steps:
-    - shell: bash
-      run: 'exec "$GITHUB_ACTION_PATH"/bin/setup'
-      env:
-        GH_TOKEN: ${{ inputs.github-token }}
-        TAG: ${{ inputs.tag }}
+    - uses: pbrisbin/setup-tool-action@v2
+      with:
+        name: restyle
+        version: ${{ inputs.tag }}
+        url: "https://github.com/restyled-io/restyler/releases/download/v{version}/restyler-{os}-{arch}.{ext}"
+        subdir: "restyler-{os}-{arch}"
+        arch-linux: x86_64
