@@ -14,8 +14,7 @@ jobs:
       - uses: pnpm/setup@v3
         with:
           cache: true
-          cache-dependency-path: 'run/pnpm-lock.yaml'
-          node-version-file: 'run/.nvmrc'
+          working-directory: run
       - run: pnpm install
       - run: pnpm test
       - run: pnpm build
