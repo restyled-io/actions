@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+expected=${1:?usage: ./.github/bin/assert-version <version>}
+
+if ! command -v restyle &>/dev/null; then
+  echo "No version of restyle is installed" >&2
+  exit 1
+fi
+
+actual=$(NO_COLOR=x restyle --version | sed 's/^restyle \([^ ]*\) *$/\1/')
+
+if [[ "$actual" != "$expected" ]]; then
+  echo "error: installed version differs from expected"
+  echo
+  printf '  Expected:   %s\n' "$expected"
+  printf '    Actual:   %s\n' "$actual"
+  echo
+  exit 1
+fi >&2
