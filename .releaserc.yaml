@@ -9,7 +9,7 @@ plugins:
   # Update dist, in case Dependabot PRs merged without doing so
   - - "@semantic-release/exec"
     - execCwd: run
-      prepareCmd: "yarn install && yarn run build"
+      prepareCmd: "pnpm install && pnpm run build"
 
   - - "@semantic-release/git"
     - assets: "run/dist/index.js"
