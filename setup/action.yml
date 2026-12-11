@@ -34,13 +34,13 @@ runs:
       shell: bash
       run: |
         if [[ -n "$VERSION" ]]; then
-          printf 'version=%\n' "${VERSION#v}" >> "$GITHUB_OUTPUT"
+          printf 'version=%s\n' "${VERSION#v}" >> "$GITHUB_OUTPUT"
           exit
         fi
 
         if [[ -n "$TAG" ]]; then
           echo "warning: the tag input is deprecated, use version" >&2
-          printf 'version=%\n' "${TAG#v}" >> "$GITHUB_OUTPUT"
+          printf 'version=%s\n' "${TAG#v}" >> "$GITHUB_OUTPUT"
           exit
         fi
       env:

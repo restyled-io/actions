@@ -4,7 +4,60 @@ on:
   pull_request:
 
 jobs:
-  test:
+  test-setup-latest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - id: prep
+        run: |
+          curl https://api.github.com/repos/restyled-io/restyler/releases/latest |
+            jq -r '.tag_name' | sed 's/^v//; s/^/latest=/' >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+      - uses: ./setup
+      - run: ./.github/bin/assert-version '${{ steps.prep.outputs.latest }}'
+
+  test-setup-version:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./setup
+        with:
+          version: 0.10.0.2
+      - run: ./.github/bin/assert-version 0.10.0.2
+
+  test-setup-version-v:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./setup
+        with:
+          version: v0.10.0.2
+      - run: ./.github/bin/assert-version 0.10.0.2
+
+  test-setup-tag:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./setup
+        with:
+          tag: 0.10.0.2
+      - run: ./.github/bin/assert-version 0.10.0.2
+
+  test-setup-tag-v:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./setup
+        with:
+          tag: v0.10.0.2
+      - run: ./.github/bin/assert-version 0.10.0.2
+
+  test: # TODO: rename test-run
     runs-on: ubuntu-latest
     defaults:
       run:
