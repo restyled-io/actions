@@ -1,0 +1,14 @@
+{
+  "name": "restyled-setup",
+  "version": "0.0.0",
+  "scripts": {
+    "readme": "npx action-docs -u && prettier --write README.md"
+  },
+  "license": "AGPL-3.0-only",
+  "dependencies": {},
+  "devDependencies": {
+    "action-docs": "^2.5.1",
+    "prettier": "^3.10.2"
+  },
+  "packageManager": "pnpm@12.17.0"
+}
