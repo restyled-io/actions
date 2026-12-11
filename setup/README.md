@@ -2,6 +2,8 @@
 
 Install the restyle CLI.
 
+<!-- action-docs-usage source="action.yml" project="restyled-io/actions/setup" version="v4" -->
+
 ## Usage
 
 ```yaml
@@ -11,7 +13,12 @@ Install the restyle CLI.
     # Release tag to install, if empty latest is used
     #
     # Required: false
+    # Default: ""
 ```
+
+<!-- action-docs-usage source="action.yml" project="restyled-io/actions/setup" version="v4" -->
+
+<!-- action-docs-inputs source="action.yml" -->
 
 ## Inputs
 
@@ -19,6 +26,13 @@ Install the restyle CLI.
 | ----- | ------------------------------------------------------ | -------- | ------- |
 | `tag` | <p>Release tag to install, if empty latest is used</p> | `false`  |         |
 
+<!-- action-docs-inputs source="action.yml" -->
+
+<!-- action-docs-outputs source="action.yml" -->
+
 ## Outputs
 
-None.
+| name | description |
+| ---- | ----------- |
+
+<!-- action-docs-outputs source="action.yml" -->
