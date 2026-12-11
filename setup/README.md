@@ -9,8 +9,14 @@ Install the restyle CLI.
 ```yaml
 - uses: restyled-io/actions/setup@v4
   with:
+    version:
+    # Restyler version to install, if empty latest is used
+    #
+    # Required: false
+    # Default: ""
+
     tag:
-    # Release tag to install, if empty latest is used
+    # Deprecated, use version
     #
     # Required: false
     # Default: ""
@@ -22,9 +28,10 @@ Install the restyle CLI.
 
 ## Inputs
 
-| name  | description                                            | required | default |
-| ----- | ------------------------------------------------------ | -------- | ------- |
-| `tag` | <p>Release tag to install, if empty latest is used</p> | `false`  |         |
+| name      | description                                                 | required | default |
+| --------- | ----------------------------------------------------------- | -------- | ------- |
+| `version` | <p>Restyler version to install, if empty latest is used</p> | `false`  | `""`    |
+| `tag`     | <p>Deprecated, use version</p>                              | `false`  | `""`    |
 
 <!-- action-docs-inputs source="action.yml" -->
 

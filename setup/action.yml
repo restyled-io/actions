@@ -17,22 +17,41 @@ name: Setup the Restyler CLI
 author: pbrisbin
 
 inputs:
-  tag:
-    description: "Release tag to install, if empty latest is used"
+  version:
+    description: "Restyler version to install, if empty latest is used"
     required: false
-  github-token:
-    description: "GitHub token used for gh invocations"
-    default: "${{ github.token }}"
+  tag:
+    description: "Deprecated, use version"
+    required: false
 
 outputs: {}
 
 runs:
   using: composite
   steps:
-    - uses: pbrisbin/setup-tool-action@v2
+    - id: prep
+      name: Prepare version input
+      shell: bash
+      run: |
+        if [[ -n "$VERSION" ]]; then
+          printf 'version=%\n' "${VERSION#v}" >> "$GITHUB_OUTPUT"
+          exit
+        fi
+
+        if [[ -n "$TAG" ]]; then
+          echo "warning: the tag input is deprecated, use version" >&2
+          printf 'version=%\n' "${TAG#v}" >> "$GITHUB_OUTPUT"
+          exit
+        fi
+      env:
+        TAG: ${{ inputs.tag }}
+        VERSION: ${{ inputs.version }}
+
+    - name: Set up restyle executable
+      uses: pbrisbin/setup-tool-action@v2
       with:
         name: restyle
-        version: ${{ inputs.tag }}
+        version: ${{ steps.prep.outputs.version }}
         url: "https://github.com/restyled-io/restyler/releases/download/v{version}/restyler-{os}-{arch}.{ext}"
         subdir: "restyler-{os}-{arch}"
         arch-linux: x86_64
