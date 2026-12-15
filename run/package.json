@@ -24,7 +24,7 @@
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "@vercel/ncc": "^0.45.0",
+    "@vercel/ncc": "^0.45.1",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
