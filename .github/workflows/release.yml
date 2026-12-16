@@ -21,6 +21,12 @@ jobs:
           app-id: ${{ vars.AUTOMATION_APP_ID }}
           private-key: ${{ secrets.AUTOMATION_PRIVATE_KEY }}
 
+      # pnpm needed for install/build in run action
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          working-directory: run
+
       - id: release
         uses: cycjimmy/semantic-release-action@v8
         with:
